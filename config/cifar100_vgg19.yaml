@@ -1,0 +1,38 @@
+# CIFAR-100 VGG-19 with BN Scale Pruning (Network Slimming)
+# BN-scale method works especially well with VGG architectures
+
+dataset: cifar100
+data_root: data
+batch_size: 128
+
+model: vgg19
+num_classes: 100
+
+method: slim
+speed_up: 2.0
+max_pruning_ratio: 1.0
+iterative_steps: 400
+global_pruning: false
+
+reg: 0.00001
+delta_reg: 0.0001
+
+sparse_training:
+  epochs: 100
+  lr: 0.01
+  lr_decay_milestones: "60,80"
+  lr_decay_gamma: 0.1
+  reg_warmup: 0
+
+finetuning:
+  epochs: 100
+  lr: 0.01
+  lr_decay_milestones: "60,80"
+  lr_decay_gamma: 0.1
+
+weight_decay: 0.0005
+momentum: 0.9
+seed: 42
+device: auto
+output_dir: run
+verbose: false

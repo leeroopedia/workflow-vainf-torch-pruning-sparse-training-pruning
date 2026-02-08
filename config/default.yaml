@@ -1,0 +1,49 @@
+# Sparse Training Pruning - Default Configuration
+# This config targets CIFAR-100 with ResNet-56 using GroupNorm pruning
+
+# Dataset
+dataset: cifar100
+data_root: data
+batch_size: 128
+
+# Model
+model: resnet56
+num_classes: 100
+
+# Pruning method: slim | group_slim | group_norm | group_sl | growing_reg | l1 | l2 | random | fpgm
+method: group_sl
+
+# Pruning targets
+speed_up: 2.0
+max_pruning_ratio: 1.0
+iterative_steps: 400
+global_pruning: false
+
+# Regularization
+reg: 0.0005
+delta_reg: 0.0001  # for growing_reg method only
+
+# Sparse training phase
+sparse_training:
+  epochs: 100
+  lr: 0.01
+  lr_decay_milestones: "60,80"
+  lr_decay_gamma: 0.1
+  reg_warmup: 0
+
+# Fine-tuning phase
+finetuning:
+  epochs: 100
+  lr: 0.01
+  lr_decay_milestones: "60,80"
+  lr_decay_gamma: 0.1
+
+# Training general
+weight_decay: 0.0005
+momentum: 0.9
+
+# System
+seed: 42
+device: auto  # auto, cpu, or cuda
+output_dir: run
+verbose: false

@@ -1,0 +1,38 @@
+# CIFAR-10 ResNet-56 with Group Sparsity Learning
+# Expected: ~93% baseline -> ~93% after 2x speedup
+
+dataset: cifar10
+data_root: data
+batch_size: 128
+
+model: resnet56
+num_classes: 10
+
+method: group_sl
+speed_up: 2.0
+max_pruning_ratio: 1.0
+iterative_steps: 400
+global_pruning: false
+
+reg: 0.0005
+delta_reg: 0.0001
+
+sparse_training:
+  epochs: 100
+  lr: 0.01
+  lr_decay_milestones: "60,80"
+  lr_decay_gamma: 0.1
+  reg_warmup: 0
+
+finetuning:
+  epochs: 100
+  lr: 0.01
+  lr_decay_milestones: "60,80"
+  lr_decay_gamma: 0.1
+
+weight_decay: 0.0005
+momentum: 0.9
+seed: 42
+device: auto
+output_dir: run
+verbose: false
